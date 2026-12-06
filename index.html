@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heladería Le Mont · Bahía Blanca</title>
+<meta name="description" content="Armá tu pote de helado en Heladería Le Mont, Holdich 34, Bahía Blanca, y pedilo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1740;--plum:#4b2a78;--pink:#ff5c8a;--pink-d:#d63a68;--mint:#bfe8c9;--bg:#f6f2fb;--card:#fff;--line:#e3daf0;--muted:#6d5f85;--ok:#1f9d55;--bad:#d64545;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:110px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 0 26px;border-radius:0 0 32px 32px}
+header h1{font-size:clamp(2rem,9vw,3rem);font-weight:800;letter-spacing:-.02em}
+.sub{color:#cdbff0;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;border-radius:99px;font-weight:700;font-size:.92rem;background:#fff;color:var(--ink)}
+.badge.open{background:#d9f6e5;color:#116a39}.badge.closed{background:#ffdede;color:#a02727}
+.info{display:grid;gap:8px;margin-top:16px;font-size:.98rem}
+.info a{color:#fff;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;min-height:44px}
+.pill:hover{background:rgba(255,255,255,.22)}
+section{margin-top:28px}
+h2{font-size:1.5rem;margin-bottom:4px}
+.hint{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.potes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pote{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 8px;text-align:center;transition:.15s;min-height:104px}
+.pote b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem}
+.pote .pr{display:block;font-weight:700;color:var(--pink-d);margin-top:2px}
+.pote small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.pote[aria-pressed=true]{border-color:var(--pink);background:#fff0f5;box-shadow:0 6px 18px rgba(255,92,138,.25)}
+.builder{background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:16px}
+.builder.on{border:2px solid var(--plum)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.count{font-weight:700;color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:99px;padding:6px 8px 6px 6px;font-size:.9rem}
+.chip .x{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:.9rem;line-height:24px}
+.empty{color:var(--muted);font-size:.93rem}
+.dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.14);flex:none;box-shadow:inset -3px -4px 6px rgba(0,0,0,.12),inset 3px 3px 5px rgba(255,255,255,.5)}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;background:var(--pink);color:#fff;font-weight:700;font-size:1.02rem;min-height:50px;transition:.15s}
+.btn:hover:not(:disabled){background:var(--pink-d)}
+.btn:disabled{background:#cfc6dd;cursor:not-allowed}
+.btn.alt{background:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);padding-top:8px;z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 16px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:.92rem;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sabores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:380px){.sabores{grid-template-columns:1fr}}
+.sabor{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;min-height:64px;font-weight:500;font-size:.93rem;line-height:1.25;transition:.15s}
+.sabor .dot{width:34px;height:34px}
+.sabor[aria-pressed=true]{border-color:var(--plum);background:#f1e9ff}
+.sabor:disabled{opacity:.45;cursor:not-allowed}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;border-radius:22px 22px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(42,23,64,.35)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .txt{flex:1;min-width:0}
+.bar .txt span{display:block;color:#cdbff0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .txt b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem}
+.bar .btn{width:auto;padding:13px 20px;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(20,10,35,.6);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:26px}}
+.sheet h2{margin-bottom:12px}
+.ord{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
+.ord small{display:block;color:var(--muted)}
+.ord .rm{color:var(--bad);font-weight:700;font-size:.85rem;min-height:32px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;border-top:2px solid var(--ink);padding-top:10px;margin:4px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.opt{border:2px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:700;text-align:center;min-height:54px}
+.opt[aria-pressed=true]{border-color:var(--pink);background:#fff0f5}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+input,textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:1rem}
+input:focus,textarea:focus{outline:none;border-color:var(--plum)}
+.err{color:var(--bad);font-size:.88rem;margin-top:6px;min-height:1.2em}
+.close{margin-top:10px;width:100%;padding:12px;color:var(--muted);font-weight:500}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 id="nombre"></h1>
+    <p class="sub">Helado artesanal · armá tu pote y pedilo por WhatsApp</p>
+    <span class="badge" id="estado" role="status"></span>
+    <div class="info">
+      <div>📍 <a id="dir" target="_blank" rel="noopener"></a></div>
+      <div>🕓 <span id="horario"></span></div>
+    </div>
+    <div class="links">
+      <a class="pill" id="linkMapa" target="_blank" rel="noopener">🗺️ Cómo llegar</a>
+      <a class="pill" id="linkResenas" target="_blank" rel="noopener">⭐ Ver reseñas en Google</a>
+      <a class="pill" id="linkTel">📞 Llamar</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>1. Elegí tu pote</h2>
+    <p class="hint">Cada pote permite una cantidad máxima de sabores.</p>
+    <div class="potes" id="potes"></div>
+  </section>
+
+  <section>
+    <h2>2. Tu pote actual</h2>
+    <div class="builder" id="builder">
+      <div class="bhead"><b id="bTitulo">Elegí un pote para empezar</b><span class="count" id="bCount"></span></div>
+      <div class="chips" id="chips"></div>
+      <button class="btn" id="addPote" disabled>Agregar pote al pedido</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Elegí los sabores</h2>
+    <p class="hint" id="saborHint">Primero elegí un pote.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="sabores" id="sabores"></div>
+  </section>
+
+  <footer>© <span id="anio"></span> <span id="pie"></span></footer>
+</main>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="txt"><span id="barResumen">Tu pedido está vacío</span><b id="barTotal">$0</b></div>
+    <button class="btn" id="confirmar" disabled>Confirmar pedido</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="sheet">
+    <h2 id="mTitulo">Tu pedido</h2>
+    <div id="mItems"></div>
+    <div class="tot"><span>Total</span><span id="mTotal"></span></div>
+    <label>¿Cómo lo querés recibir?</label>
+    <div class="opts">
+      <button class="opt" data-t="Retiro en local" aria-pressed="true">🏪 Retiro en local</button>
+      <button class="opt" data-t="Delivery" aria-pressed="false">🛵 Delivery</button>
+    </div>
+    <label for="nom">Tu nombre</label>
+    <input id="nom" autocomplete="name" placeholder="Ej: Martina">
+    <div id="dirBox" hidden>
+      <label for="dirIn">Dirección de entrega</label>
+      <input id="dirIn" autocomplete="street-address" placeholder="Calle, número, piso/depto">
+    </div>
+    <label for="nota">Aclaraciones (opcional)</label>
+    <textarea id="nota" rows="2" placeholder="Ej: tocar timbre, sin cuchara..."></textarea>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="enviar">Enviar pedido por WhatsApp</button>
+    <button class="close" id="cerrar">Seguir eligiendo</button>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  nombreLocal: "Heladería Le Mont",
+  direccion: "Holdich 34, Bahía Blanca",
+  whatsapp: "5492915357438", // Adaptado del teléfono real: 0291 535-7438
+  telefonoFijo: "0291 535-7438",
+  horarios: {
+    texto: "Todos los días de 16:00 a 02:00 hs",
+    apertura: 16,
+    cierre: 26
+  },
+  mapsUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnSW-Tt297ZURsBUU14qQNqY",
+  resenasUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnSW-Tt297ZURsBUU14qQNqY",
+  potes: [
+    { id: "cuarto", nombre: "1/4 Kg", precio: 6500, maxSabores: 3 },
+    { id: "medio", nombre: "1/2 Kg", precio: 11500, maxSabores: 4 },
+    { id: "kilo", nombre: "1 Kg", precio: 20000, maxSabores: 4 }
+  ],
+  catalogo: {
+    "Dulces de Leche": [
+      { nombre: "Dulce de Leche Granizado", color: "#8B5A2B" },
+      { nombre: "Dulce de Leche", color: "#A06635" },
+      { nombre: "Super Dulce de Leche", color: "#734219" },
+      { nombre: "Dulce de Leche con Brownie", color: "#5C3310" }
+    ],
+    "Chocolates": [
+      { nombre: "Chocolate con Almendras", color: "#3E2723" },
+      { nombre: "Chocolate Amargo", color: "#261613" },
+      { nombre: "Chocolate Suizo", color: "#4E342E" },
+      { nombre: "Chocolate Bariloche", color: "#5D4037" }
+    ],
+    "Cremas": [
+      { nombre: "Tramontana", color: "#F5E6CA" },
+      { nombre: "Sambayón", color: "#F3D06B" },
+      { nombre: "Crema Americana", color: "#FFFDF5" },
+      { nombre: "Menta Granizada", color: "#A8E6CF" },
+      { nombre: "Mascarpone con Frutos Rojos", color: "#E57373" },
+      { nombre: "Banana Split", color: "#FFF176" }
+    ],
+    "Frutales al Agua": [
+      { nombre: "Limón", color: "#E6EE9C" },
+      { nombre: "Frutilla al Agua", color: "#EF5350" },
+      { nombre: "Maracuyá", color: "#FFB74D" },
+      { nombre: "Durazno", color: "#FFCC80" }
+    ]
+  }
+};
+
+const $ = id => document.getElementById(id);
+const peso = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+const colorDe = {};
+Object.values(CONFIG.catalogo).flat().forEach(s => colorDe[s.nombre] = s.color);
+
+const state = { pote: null, sabores: [], cart: [], cat: Object.keys(CONFIG.catalogo)[0], tipo: "Retiro en local" };
+
+/* ---------- Header ---------- */
+function initHeader() {
+  document.title = CONFIG.nombreLocal + " · Bahía Blanca";
+  $('nombre').textContent = CONFIG.nombreLocal;
+  const dir = $('dir'); dir.textContent = CONFIG.direccion; dir.href = CONFIG.mapsUrl;
+  $('horario').textContent = CONFIG.horarios.texto;
+  $('linkMapa').href = CONFIG.mapsUrl;
+  $('linkResenas').href = CONFIG.resenasUrl;
+  const tel = $('linkTel'); tel.href = 'tel:' + CONFIG.telefonoFijo.replace(/[^\d+]/g, ''); tel.textContent = '📞 ' + CONFIG.telefonoFijo;
+  $('anio').textContent = new Date().getFullYear();
+  $('pie').textContent = CONFIG.nombreLocal + " · " + CONFIG.direccion;
+  actualizarEstado();
+  setInterval(actualizarEstado, 60000);
+}
+function estaAbierto(d = new Date()) {
+  const h = d.getHours() + d.getMinutes() / 60;
+  const { apertura, cierre } = CONFIG.horarios;
+  return h >= apertura && h < cierre || (cierre > 24 && h < cierre - 24);
+}
+function actualizarEstado() {
+  const ab = estaAbierto(), b = $('estado');
+  b.textContent = ab ? "🟢 Abierto ahora" : "🔴 Cerrado";
+  b.className = "badge " + (ab ? "open" : "closed");
+}
+
+/* ---------- Potes ---------- */
+function renderPotes() {
+  $('potes').innerHTML = CONFIG.potes.map(p => `
+    <button class="pote" data-id="${p.id}" aria-pressed="${state.pote && state.pote.id === p.id}">
+      <b>${p.nombre}</b><span class="pr">${peso(p.precio)}</span><small>Hasta ${p.maxSabores} sabores</small>
+    </button>`).join('');
+  document.querySelectorAll('.pote').forEach(el => el.onclick = () => elegirPote(el.dataset.id));
+}
+function elegirPote(id) {
+  const nuevo = CONFIG.potes.find(p => p.id === id);
+  state.pote = nuevo;
+  state.sabores = state.sabores.slice(0, nuevo.maxSabores);
+  renderPotes(); renderBuilder(); renderSabores();
+  $('builder').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ---------- Pote actual ---------- */
+function renderBuilder() {
+  const p = state.pote, n = state.sabores.length;
+  $('builder').classList.toggle('on', !!p);
+  if (!p) {
+    $('bTitulo').textContent = "Elegí un pote para empezar";
+    $('bCount').textContent = ""; $('chips').innerHTML = ""; $('addPote').disabled = true; return;
+  }
+  $('bTitulo').textContent = `Pote de ${p.nombre} · ${peso(p.precio)}`;
+  $('bCount').textContent = `${n}/${p.maxSabores} sabores`;
+  $('chips').innerHTML = n ? state.sabores.map((s, i) => `
+    <span class="chip"><i class="dot" style="background:${colorDe[s]};width:22px;height:22px"></i>${s}
+    <button class="x" data-i="${i}" aria-label="Quitar ${s}">×</button></span>`).join('')
+    : `<span class="empty">Todavía no elegiste sabores.</span>`;
+  document.querySelectorAll('.chip .x').forEach(b => b.onclick = () => { state.sabores.splice(+b.dataset.i, 1); renderBuilder(); renderSabores(); });
+  $('addPote').disabled = n === 0;
+}
+$('addPote').onclick = () => {
+  if (!state.pote || !state.sabores.length) return;
+  state.cart.push({ pote: state.pote, sabores: [...state.sabores] });
+  state.sabores = [];
+  renderBuilder(); renderSabores(); renderCart();
+};
+
+/* ---------- Sabores ---------- */
+function renderTabs() {
+  $('tabs').innerHTML = Object.keys(CONFIG.catalogo).map(c =>
+    `<button class="tab" role="tab" aria-selected="${c === state.cat}" data-c="${c}">${c}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => { state.cat = t.dataset.c; renderTabs(); renderSabores(); });
+}
+function renderSabores() {
+  const p = state.pote;
+  $('saborHint').textContent = p ? `Tocá un sabor para sumarlo (hasta ${p.maxSabores}). Tocalo de nuevo para quitarlo.` : "Primero elegí un pote.";
+  const lleno = p && state.sabores.length >= p.maxSabores;
+  $('sabores').innerHTML = CONFIG.catalogo[state.cat].map((s, i) => {
+    const sel = state.sabores.includes(s.nombre);
+    return `<button class="sabor" data-n="${s.nombre}" aria-pressed="${sel}" ${!p || (lleno && !sel) ? 'disabled' : ''}>
+      <i class="dot" style="background:${s.color}"></i><span>${s.nombre}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.sabor').forEach(b => b.onclick = () => {
+    const n = b.dataset.n, i = state.sabores.indexOf(n);
+    if (i >= 0) state.sabores.splice(i, 1);
+    else if (state.sabores.length < state.pote.maxSabores) state.sabores.push(n);
+    renderBuilder(); renderSabores();
+  });
+}
+
+/* ---------- Carrito ---------- */
+const total = () => state.cart.reduce((a, i) => a + i.pote.precio, 0);
+function renderCart() {
+  const n = state.cart.length;
+  $('barTotal').textContent = peso(total());
+  $('barResumen').textContent = n ? `${n} pote${n > 1 ? 's' : ''}: ${state.cart.map(i => i.pote.nombre).join(' + ')}` : "Tu pedido está vacío";
+  $('confirmar').disabled = n === 0;
+}
+function renderModal() {
+  $('mItems').innerHTML = state.cart.map((it, i) => `
+    <div class="ord"><div><b>Pote ${it.pote.nombre}</b> · ${peso(it.pote.precio)}<small>${it.sabores.join(', ')}</small></div>
+    <button class="rm" data-i="${i}">Quitar</button></div>`).join('');
+  $('mTotal').textContent = peso(total());
+  document.querySelectorAll('.rm').forEach(b => b.onclick = () => {
+    state.cart.splice(+b.dataset.i, 1); renderCart();
+    if (!state.cart.length) cerrarModal(); else renderModal();
+  });
+}
+function abrirModal() { renderModal(); $('err').textContent = ""; $('modal').classList.add('show'); }
+function cerrarModal() { $('modal').classList.remove('show'); }
+$('confirmar').onclick = abrirModal;
+$('cerrar').onclick = cerrarModal;
+$('modal').onclick = e => { if (e.target === $('modal')) cerrarModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+document.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+  state.tipo = o.dataset.t;
+  document.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o));
+  $('dirBox').hidden = state.tipo !== "Delivery";
+});
+
+$('enviar').onclick = () => {
+  const nombre = $('nom').value.trim(), dir = $('dirIn').value.trim(), nota = $('nota').value.trim();
+  if (!state.cart.length) return;
+  if (!nombre) { $('err').textContent = "Escribí tu nombre para que el local te identifique."; $('nom').focus(); return; }
+  if (state.tipo === "Delivery" && !dir) { $('err').textContent = "Completá la dirección de entrega."; $('dirIn').focus(); return; }
+  let msg = `*Nuevo pedido · ${CONFIG.nombreLocal}*\n\nHola! Soy ${nombre}. Quiero hacer este pedido:\n`;
+  state.cart.forEach((it, i) => {
+    msg += `\n*${i + 1}) Pote ${it.pote.nombre}* - ${peso(it.pote.precio)}\n`;
+    it.sabores.forEach(s => msg += `   • ${s}\n`);
+  });
+  msg += `\n*TOTAL: ${peso(total())}*\n\n*Modalidad:* ${state.tipo}`;
+  if (state.tipo === "Delivery") msg += `\n*Dirección:* ${dir}`;
+  if (nota) msg += `\n*Aclaraciones:* ${nota}`;
+  msg += `\n\n¡Gracias!`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+};
+
+/* ---------- Init ---------- */
+initHeader(); renderPotes(); renderBuilder(); renderTabs(); renderSabores(); renderCart();
+</script>
+</body>
+</html>
